@@ -1,0 +1,65 @@
+{
+  "name": "memo-dock",
+  "productName": "Memo Dock",
+  "version": "0.1.0",
+  "description": "Memo Dock — a modern sticky-note app for Windows with rich text, to-dos and themes, in a macOS-inspired design.",
+  "main": "electron/main.cjs",
+  "author": "Memo Dock",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"vite\" \"wait-on http://localhost:5173 && cross-env MEMODOCK_DEV=1 electron .\"",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "preview": "vite preview",
+    "dist": "vite build && electron-builder --win --x64",
+    "dist:portable": "vite build && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "app.memodock.desktop",
+    "productName": "Memo Dock",
+    "copyright": "Copyright © 2026 Memo Dock contributors",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "!assets/logo.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Memo Dock",
+      "artifactName": "Memo-Dock-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Memo-Dock-${version}-portable.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.21.5": true
+  }
+}

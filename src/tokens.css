@@ -1,0 +1,183 @@
+/* ============================================================================
+   Memo Dock design tokens — shared by every window
+   ----------------------------------------------------------------------------
+   Imported first by styles.css (main window) and desktop.css (floating note
+   and toast), so all three windows resolve the same metric, colour and
+   material tokens. Component styles never live here.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- metrics -- */
+:root {
+  --font-ui: 'Segoe UI Variable Text', -apple-system, BlinkMacSystemFont,
+    'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Segoe UI Variable Display', -apple-system, BlinkMacSystemFont,
+    'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* shell */
+  --sidebar-w: 264px;
+  --title-h: 44px;
+  --pad-x: 30px;
+
+  /* radii — identical geometry in every theme, shape may follow the material */
+  --r-window: 12px;
+  --r-card: 16px;
+  --r-menu: 14px;
+  --r-ctl: 10px;
+  --r-field: 10px;
+  --r-btn: 8px;
+  --r-icon: 8px;
+  --r-pill: 999px;
+
+  /* control heights — one scale for the whole app */
+  --h-sm: 26px;
+  --h-ctl: 30px;
+  --h-lg: 34px;
+  --icon-btn: 28px;
+
+  /* motion — iOS/macOS curves: a decisive ease-out, and a spring for pops */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur: 0.18s;
+  --dur-slow: 0.36s;
+
+  /* Fallback palette (overwritten by applyTheme before first paint). */
+  --bg: #f3ede2;
+  --bg-image: none;
+  --sidebar: #ece3d3;
+  --surface: #fffdf7;
+  --surface-2: #faf5ea;
+  --surface-3: #f2e9da;
+  --text: #302b23;
+  --muted: #8a8172;
+  --border: #e6dcc8;
+  --border-strong: #d8caae;
+  --hairline: #e6dcc8;
+  --accent: #d9863a;
+  --accent-2: #b5651d;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(217, 134, 58, 0.16);
+  --ctl-bg: #fffdf7;
+  --ctl-bg-hover: #faf5ea;
+  --ctl-bg-active: #f2e9da;
+  --ctl-border: #e6dcc8;
+  --ctl-border-hover: #d8caae;
+  --ctl-fg: #302b23;
+  --field-bg: #faf5ea;
+  --field-border: #e6dcc8;
+  --card-bg: #fffdf7;
+  --card-border: #e6dcc8;
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --card-shadow: 0 1px 2px rgba(74, 58, 30, 0.1), 0 10px 24px rgba(74, 58, 30, 0.2);
+  --popover-bg: #fffdf7;
+  --popover-border: #e6dcc8;
+  --popover-shadow: 0 18px 44px rgba(74, 58, 30, 0.2);
+  --toolbar-bg: #faf5ea;
+  --toolbar-border: #e6dcc8;
+  --selection-bg: rgba(217, 134, 58, 0.15);
+  --selection-fg: #d9863a;
+  --shadow: rgba(74, 58, 30, 0.1);
+  --shadow-strong: rgba(74, 58, 30, 0.2);
+  --rim: transparent;
+  --blur: none;
+  --glass-alpha: 0.12;
+}
+
+/* ============================================================================
+   GLASS MATERIAL — iOS 27 / macOS 27 "Golden Gate"
+   Refines Liquid Glass rather than replacing it:
+     · stronger diffusion behind the material (larger blur + saturation)
+     · a darker material edge (--rim) and a brighter top highlight
+     · every control token scaled from one user-facing value (--glass-alpha)
+     · a tint range from ultra-clear to fully tinted
+   ========================================================================== */
+html[data-glass='1'] {
+  --r-card: 18px;
+  --r-menu: 16px;
+  --r-ctl: 999px; /* capsule controls */
+  --r-field: 12px;
+  --r-btn: 10px; /* rows and list segments stay rounded rectangles */
+  --r-icon: 50%; /* only square icon buttons become circles */
+
+  --blur: blur(32px) saturate(185%);
+
+  --bg-tint: rgba(var(--glass-rgb, 16, 18, 26), calc(0.34 + var(--glass-alpha) * 1.1));
+  --sidebar: rgba(var(--sidebar-rgb, 16, 17, 21), calc(0.42 + var(--glass-alpha) * 2.4));
+  --surface: rgba(255, 255, 255, calc(var(--glass-alpha) * 0.6));
+  --surface-2: rgba(255, 255, 255, calc(var(--glass-alpha) * 1.05));
+  --surface-3: rgba(255, 255, 255, calc(var(--glass-alpha) * 0.4));
+
+  --border: rgba(255, 255, 255, calc(0.04 + var(--glass-alpha) * 0.9));
+  --border-strong: rgba(255, 255, 255, calc(0.1 + var(--glass-alpha) * 1.3));
+  --hairline: rgba(255, 255, 255, calc(0.05 + var(--glass-alpha) * 0.65));
+
+  --ctl-bg: rgba(255, 255, 255, calc(var(--glass-alpha) * 0.85));
+  --ctl-bg-hover: rgba(255, 255, 255, calc(var(--glass-alpha) * 1.7));
+  --ctl-bg-active: rgba(255, 255, 255, calc(var(--glass-alpha) * 2.4));
+  --ctl-border: rgba(255, 255, 255, calc(0.05 + var(--glass-alpha) * 0.95));
+  --ctl-border-hover: rgba(255, 255, 255, calc(0.12 + var(--glass-alpha) * 1.5));
+  --ctl-fg: var(--text);
+
+  --field-bg: rgba(0, 0, 0, calc(0.1 + var(--glass-alpha) * 0.5));
+  --field-border: rgba(255, 255, 255, calc(0.04 + var(--glass-alpha) * 0.85));
+
+  --card-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, calc(0.03 + var(--glass-alpha) * 1.15)),
+    rgba(255, 255, 255, calc(var(--glass-alpha) * 0.22))
+  );
+  --card-border: rgba(255, 255, 255, calc(0.04 + var(--glass-alpha) * 1.2));
+  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, calc(0.06 + var(--glass-alpha) * 1.9));
+  --card-shadow: 0 1px 1px rgba(0, 0, 0, 0.18),
+    0 12px 34px rgba(0, 0, 0, calc(0.18 + var(--glass-alpha) * 1.2));
+
+  --popover-bg: rgba(var(--popover-rgb, 26, 27, 32), calc(0.84 + var(--glass-alpha) * 0.3));
+  --popover-border: rgba(255, 255, 255, calc(0.06 + var(--glass-alpha) * 1.25));
+  --popover-shadow: 0 26px 68px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  --toolbar-bg: rgba(255, 255, 255, calc(var(--glass-alpha) * 0.5));
+  --toolbar-border: rgba(255, 255, 255, calc(0.03 + var(--glass-alpha) * 0.8));
+
+  --selection-bg: rgba(255, 255, 255, calc(0.07 + var(--glass-alpha) * 1.8));
+  --selection-fg: #ffffff;
+  --accent-soft: rgba(255, 255, 255, calc(0.05 + var(--glass-alpha) * 1.3));
+
+  /* the darker material edge that gives Golden Gate its separation */
+  --rim: rgba(0, 0, 0, calc(0.22 + var(--glass-alpha) * 0.55));
+}
+
+/* Reduce Transparency → stable, opaque surfaces (Apple's own fallback). */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-glass='1'] {
+    --blur: none;
+    --bg-tint: #0b0c10;
+    --sidebar: #121318;
+    --surface: rgba(255, 255, 255, 0.08);
+    --surface-2: rgba(255, 255, 255, 0.12);
+    --surface-3: rgba(255, 255, 255, 0.06);
+    --ctl-bg: #1b1c22;
+    --ctl-bg-hover: #26272f;
+    --ctl-bg-active: #303140;
+    --ctl-border: #3a3b45;
+    --field-bg: #111216;
+    --card-bg: #191a20;
+    --card-border: #33343d;
+    --popover-bg: #1c1d23;
+    --popover-border: #3a3b45;
+    --toolbar-bg: #17181e;
+    --toolbar-border: #33343d;
+    --rim: transparent;
+  }
+}
+
+/* Increase Contrast → keep pane boundaries and selection legible. */
+@media (prefers-contrast: more) {
+  :root {
+    --border: color-mix(in srgb, var(--text) 34%, transparent);
+    --border-strong: color-mix(in srgb, var(--text) 55%, transparent);
+    --ctl-border: color-mix(in srgb, var(--text) 42%, transparent);
+    --card-border: color-mix(in srgb, var(--text) 34%, transparent);
+    --muted: color-mix(in srgb, var(--text) 72%, transparent);
+  }
+}
